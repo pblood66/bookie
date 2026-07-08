@@ -1,12 +1,12 @@
 import { Shelf } from "@/types/shelf"
 
-export interface ShelfProps {
+export interface ShelfButtonProps {
     shelf: Shelf,
     isActive: boolean
     setActive: (shelfId: string) => void;
 }
 
-export const ShelfIcon = (props: ShelfProps) => {
+export const ShelfButton = (props: ShelfButtonProps) => {
     const Icon = props.shelf.icon;
 
     return (
