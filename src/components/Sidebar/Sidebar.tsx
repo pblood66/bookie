@@ -1,0 +1,48 @@
+"use client"
+
+import { Shelf } from "@/types/shelf";
+import { Book, Bookmark, BookOpen, Check, Search, Star } from "lucide-react";
+import { useState } from "react";
+import { ShelfIcon } from "./ShelfIcon";
+
+const defaultShelves: Shelf[] = [
+    { id: 'all', label: 'All Books', count: 45, icon: Book },
+    { id: 'reading', label: 'Currently Reading', count: 5, icon: BookOpen },
+    { id: 'want', label: 'Want to Read', count: 15, icon: Bookmark },
+    { id: 'read', label: 'Read', count: 20, icon: Check },
+    { id: 'favorites', label: 'Favorites', count: 5, icon: Star },
+
+]
+
+export const Sidebar = ({shelves = defaultShelves}) => {
+    const [query, setQuery] = useState('');
+    const [activeShelf, setActiveShelf] = useState('reading');
+    return (
+        <aside className="flex h-screen w-64 flex-col justify-between border-r border-stone-200 bg-orange-100 px-4 py-5">
+            <div>
+                Bookie
+            </div>
+
+            <div className="relative mb-6">
+                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+                <input
+                    className="w-full rounded-lg border border-stone-200 bg-white py-2 pl-9 pr-3 text-sm text-stone-700 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search shelfes..."
+                />
+            </div>
+
+            <div>Library</div>
+
+            <nav>
+                {shelves.map ((shelf) => {
+                    const icon = shelf.icon;
+                    const active = shelf.id === activeShelf;
+
+                    return <ShelfIcon shelf={shelf} isActive={active} setActive={setActiveShelf} />
+                })}
+            </nav>
+        </aside>
+    );
+}
