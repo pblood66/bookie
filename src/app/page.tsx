@@ -1,12 +1,14 @@
 import { Sidebar } from "@/components/Sidebar/Sidebar";
+import { bookSource } from "@/lib/book-source";
+import { Shelf } from "@/types/shelf";
+import { Book, BookOpen, Bookmark, Check, Star } from "lucide-react";
 
-export default function Home() {
+export default async function Home() {
+  
+
   return (
     <>
-      <Sidebar />
-      <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-
-      </div>
+      
     </>
   );
 }

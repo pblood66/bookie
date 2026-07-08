@@ -2,11 +2,14 @@ import { Book } from "@/types/book";
 import { BookSource } from "../book-source";
 
 const fakeBooks: Book[] = [
-  { id: '1', title: 'Dune', authors: ['Frank Herbert'], status: 'reading', coverUrl: '/placeholder.png' },
-  { id: '2', title: 'Project Hail Mary', authors: ['Andy Weir'], status: 'finished' },
+  { id: '1', title: 'Dune', authors: ['Frank Herbert'], status: 'reading', coverUrl: '/placeholder.png', favorite: false },
+  { id: '2', title: 'Project Hail Mary', authors: ['Andy Weir'], status: 'finished', favorite: true},
 ];
 
 export class MockSource implements BookSource {
+    async getAllBooks(): Promise<Book[]> {
+        return fakeBooks;
+    }
     async getBookById(id: string): Promise<Book | null> {
         return fakeBooks.find(b => b.id === id) ?? null;
     }

@@ -4,5 +4,6 @@ export interface Book {
     authors: string[];
     coverUrl?: string;
     description?: string;
-    status?: 'want-to-read' | 'reading' | 'finished'
+    status?: 'want-to-read' | 'reading' | 'finished';
+    favorite: boolean;
 }
