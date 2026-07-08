@@ -18,12 +18,12 @@ export const Sidebar = ({shelves = defaultShelves}) => {
     const [query, setQuery] = useState('');
     const [activeShelf, setActiveShelf] = useState('reading');
     return (
-        <aside className="flex h-screen w-64 flex-col justify-between border-r border-stone-200 bg-orange-100 px-4 py-5">
-            <div>
+        <aside className="fixed top-0 left-0 h-screen w-64 justify-between border-r border-stone-200 bg-[#F3F0EB] py-5">
+            <div className="px-4">
                 Bookie
             </div>
 
-            <div className="relative mb-6">
+            <div className="relative mb-6 px-2">
                 <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
                 <input
                     className="w-full rounded-lg border border-stone-200 bg-white py-2 pl-9 pr-3 text-sm text-stone-700 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
@@ -33,14 +33,13 @@ export const Sidebar = ({shelves = defaultShelves}) => {
                 />
             </div>
 
-            <div>Library</div>
+            <div className="px-4">Library</div>
 
-            <nav>
+            <nav className="flex flex-col gap-0.5">
                 {shelves.map ((shelf) => {
-                    const icon = shelf.icon;
                     const active = shelf.id === activeShelf;
 
-                    return <ShelfIcon shelf={shelf} isActive={active} setActive={setActiveShelf} />
+                    return <ShelfIcon key={shelf.id} shelf={shelf} isActive={active} setActive={setActiveShelf} />
                 })}
             </nav>
         </aside>
